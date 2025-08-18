@@ -1,0 +1,13 @@
+{
+  "name": "aicon-mcp",
+  "version": "0.4.0",
+  "description": "Paid icon search/fetch to local ./Aicon folder with tracking.",
+  "tools": [
+    { "name": "whoami", "description": "Check subscription/account status." },
+    { "name": "set_output_folder", "description": "Set project icon folder (defaults to ./Aicon)." },
+    { "name": "search_icons", "description": "Search icons by query/style/source." },
+    { "name": "generate_icons", "description": "Generate custom icons using AI and save into ./Aicon." },
+    { "name": "fetch_icons", "description": "Download icons and save into ./Aicon." }
+  ],
+  "settings": { "env": ["AICON_API_KEY", "AICON_API_BASE", "AICON_OUTPUT_DIR"] }
+}
