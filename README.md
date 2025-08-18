@@ -1,6 +1,6 @@
 # 🎨 Aicon - AI Icon Search & Generation
 
-> **MCP Server + API** for intelligent icon management with AI-powered generation.
+> **MCP Server + API** for intelligent icon management with AI-powered generation and web-based authentication.
 
 ## 🚀 Quick Start
 
@@ -30,11 +30,29 @@ See **[DEPLOY.md](DEPLOY.md)** for complete deployment instructions.
 
 ## 📋 What This Does
 
-- **🔍 Search Icons**: Find from 50,000+ existing icons (Material, Heroicons, Lucide, etc.)
+- **🔍 Search Icons**: Find from 275,000+ existing icons (Material, Heroicons, Lucide, etc.)
 - **🎨 Generate Icons**: Create custom icons using AI (powered by Runware.ai)
 - **📥 Download Icons**: Save as SVG or PNG with background removal
+- **🔐 Web Authentication**: Claude Code-style login flow with subscription plans
 - **📊 Usage Tracking**: Monitor API usage and rate limits
-- **🔐 Secure**: API key authentication with permission controls
+- **🔑 Secure**: API key authentication with permission controls
+
+---
+
+## 🔐 Authentication System
+
+### **Web-Based Login Flow**
+1. Run `login({action: "login"})` in Claude Desktop
+2. Browser opens automatically for authentication
+3. Login/register with credentials  
+4. Select subscription plan (Free/Pro/Enterprise)
+5. API key generated and saved automatically
+6. All icon tools now available!
+
+### **Subscription Plans**
+- **🆓 FREE**: 100 searches/month, SVG downloads
+- **🚀 PRO**: Unlimited searches + AI generation ($9/month)
+- **🏢 ENTERPRISE**: Everything unlimited + API access ($29/month)
 
 ---
 
@@ -58,12 +76,12 @@ See **[DEPLOY.md](DEPLOY.md)** for complete deployment instructions.
 ## 📦 Components
 
 ### 1. **MCP Server** (`/src/`)
-- **Tools**: 5 MCP tools for icon operations
+- **Tools**: 6 MCP tools including web authentication
 - **Config**: Multi-level configuration (env, user, project)
 - **Storage**: Local file management for downloaded icons
 - **Client**: HTTP client with request tracking
 
-### 2. **Backend API** (`/icon_search_app/`)
+### 2. **Backend API** (Deployed to Vercel)
 - **Endpoints**: REST API for icon search, generation, usage
 - **Auth**: Production API key system with permissions
 - **Database**: Supabase integration for usage tracking
@@ -81,49 +99,25 @@ npm run build      # Build TypeScript
 npm run typecheck  # Type checking
 ```
 
-### Backend API
-```bash
-cd icon_search_app
-npm install
-npm start          # Start server
-npm test           # Run API tests
-```
-
----
-
-## 📚 Documentation
-
-All detailed documentation is in the `.md/` folder:
-
-- **[Deployment Guide](.md/DEPLOYMENT_GUIDE.md)** - Complete setup instructions
-- **[MCP API Guide](.md/MCP_API_GUIDE.md)** - Full API documentation
-- **[Production Tests](.md/PRODUCTION_READINESS_REPORT.md)** - Test coverage report
-- **[Admin Setup](.md/ADMIN_SETUP_SOLUTION.md)** - Database & admin configuration
-
----
-
-## 🔑 Environment Variables
-
-### Required for Backend API
-```bash
-RUNWARE_API_KEY=your_runware_api_key    # AI generation
-SUPABASE_URL=your_supabase_url          # Database
-SUPABASE_ANON_KEY=your_supabase_key     # Database auth
-```
-
-### Required for MCP Server
-```bash
-AICON_API_KEY=your_api_key              # Backend API access
-AICON_API_BASE=https://your-api.com     # Backend API URL (optional)
-```
-
 ---
 
 ## 🎯 Usage Examples
 
+### Authenticate First
+```javascript
+// Start web authentication in Claude Desktop
+login({action: "login"})
+
+// Check authentication status
+login({action: "status"})
+
+// View subscription plans
+login({action: "plans"})
+```
+
 ### Search for Icons
 ```javascript
-// MCP tool usage in Claude
+// Search icons after authentication
 search_icons({
   query: "home",
   library: "heroicons", 
@@ -133,7 +127,7 @@ search_icons({
 
 ### Generate Custom Icons
 ```javascript
-// MCP tool usage in Claude  
+// Generate AI icons (Pro/Enterprise plans)
 generate_icons({
   subject: "rocket ship",
   context: "space app",
@@ -144,7 +138,7 @@ generate_icons({
 
 ### Download Icons
 ```javascript
-// MCP tool usage in Claude
+// Download icons in various formats
 fetch_icons({
   id: "heroicons:home",
   type: "iconify",
@@ -156,11 +150,12 @@ fetch_icons({
 
 ## 📊 Features
 
-- ✅ **50,000+ Icons** from major icon libraries
+- ✅ **275,000+ Icons** from 200+ open source icon libraries
 - ✅ **AI Generation** with background removal
+- ✅ **Web Authentication** Claude Code-style login flow
+- ✅ **Subscription Plans** Free/Pro/Enterprise tiers
 - ✅ **Format Support** (SVG, PNG)
 - ✅ **Rate Limiting** with usage tracking  
-- ✅ **Multi-user** with API key permissions
 - ✅ **Production Ready** with comprehensive tests
 - ✅ **Claude Integration** via MCP protocol
 

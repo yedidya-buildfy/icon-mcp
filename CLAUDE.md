@@ -19,15 +19,16 @@ This is an **MCP (Model Context Protocol) server** that provides icon search, ge
 - **Configuration**: `src/lib/config.ts` - Handles environment variables and user config
 - **API Client**: `src/lib/client.ts` - HTTP client for backend API communication  
 - **Storage**: `src/lib/storage.ts` - File system operations for saving icons
-- **Tools**: `src/tools/` - 5 MCP tools for icon operations
+- **Tools**: `src/tools/` - 6 MCP tools for icon operations
 
 ### MCP Tools
 
-1. `whoami` - Check API subscription/account status
-2. `set_output_folder` - Configure icon save location (default: `./Aicon`)
-3. `search_icons` - Search icons by query/library/style
-4. `generate_icons` - Generate custom icons using AI
-5. `fetch_icons` - Download specific icons by ID and type
+1. `login` - Web-based authentication with subscription plans
+2. `whoami` - Check API subscription/account status
+3. `set_output_folder` - Configure icon save location (default: `./Aicon`)
+4. `search_icons` - Search icons by query/library/style
+5. `generate_icons` - Generate custom icons using AI
+6. `fetch_icons` - Download specific icons by ID and type
 
 ### Configuration Priority
 

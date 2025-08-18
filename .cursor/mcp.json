@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "icon-server": {
+      "command": "python",
+      "args": ["/Users/yedidya/Desktop/icon_app/icon_server.py"],
+      "description": "Icon search and retrieval server with access to 275,000+ icons from Iconify"
+    }
+  }
+}

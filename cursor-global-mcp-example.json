@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "icon-server": {
+      "command": "python",
+      "args": ["/path/to/your/icon_app/icon_server.py"],
+      "description": "Icon search and retrieval server with access to 275,000+ icons from Iconify"
+    }
+  }
+}
+
+// Instructions:
+// 1. Replace "/path/to/your/icon_app/icon_server.py" with the actual path to your icon_server.py file
+// 2. Copy this content to ~/.cursor/mcp.json (create the directory if it doesn't exist)
+// 3. Restart Cursor to load the MCP server
+// 4. The icon server will be available in all Cursor workspaces
